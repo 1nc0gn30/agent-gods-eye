@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agent God's Eye CLI wrapper (v2.7.0).
+"""Agent God's Eye CLI wrapper (v2.8.0).
 
 Resolves canonical repo via $ZOTH_REPO_DIR, sibling src/, user home NullAITech, or /opt/agent-gods-eye.
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.

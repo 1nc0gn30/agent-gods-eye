@@ -785,10 +785,43 @@
     return { n, mean: n ? Math.round(sum / n * 10) / 10 : 0, levels, topIp, topScore: topIp ? topScore : 0 };
   }
 
+  let lastPosture = null;
+  function buildPostureSnapshot() {
+    if (typeof PostureSnapshot === 'undefined' || !lastPosture) return null;
+    return PostureSnapshot.snapshotMarkdown(Object.assign({ atIso: new Date().toISOString() }, lastPosture));
+  }
+  function wirePostureExport() {
+    const copyBtn = document.getElementById('btn-copy-posture');
+    if (copyBtn) copyBtn.addEventListener('click', () => {
+      const md = buildPostureSnapshot();
+      if (!md) { showToast('Run a sweep first — no posture yet'); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(() => showToast('Posture snapshot copied')).catch(() => {});
+      }
+    });
+    const dlBtn = document.getElementById('btn-download-posture');
+    if (dlBtn) dlBtn.addEventListener('click', () => {
+      const md = buildPostureSnapshot();
+      if (!md) { showToast('Run a sweep first — no posture yet'); return; }
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'posture-snapshot.md';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      showToast('Posture snapshot downloaded');
+    });
+  }
+  if (document.readyState === 'complete') wirePostureExport();
+  else window.addEventListener('load', wirePostureExport);
   function renderPostureStrip(items) {
     const el = document.getElementById('threatPostureStrip');
     if (!el) return;
     const p = computePosture(items);
+    lastPosture = p;
     if (!p.n) { el.textContent = ''; return; }
     const lv = Object.entries(p.levels).sort((a, b) => b[1] - a[1])
       .map(([k, v]) => `${k} ${v}`).join(' · ');

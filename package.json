@@ -1,6 +1,6 @@
 {
   "name": "agent-gods-eye",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Autonomous zero-dependency Shodan OSINT tactical radar, 3D kinetic planetary attack surface reconnaissance, and threat scoring.",
   "author": "Neal Frazier Tech (@1nc0gn30)",
   "license": "MIT",

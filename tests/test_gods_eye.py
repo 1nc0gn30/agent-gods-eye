@@ -39,7 +39,9 @@ def _http_request(url: str, method: str = "GET", headers: dict | None = None, bo
 
 class TestShodanClientAndIPValidation(unittest.TestCase):
     def test_version_unified(self):
-        self.assertEqual(__version__, "2.7.0")
+        with open(os.path.join(REPO_ROOT, "package.json"), encoding="utf-8") as fh:
+            pkg_version = json.load(fh)["version"]
+        self.assertEqual(__version__, pkg_version)
 
     def test_client_init_and_key_detection(self):
         client = ShodanClient(api_key="mock_shodan_key_1234567890")

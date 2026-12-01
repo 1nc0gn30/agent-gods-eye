@@ -9,7 +9,7 @@ from .radar import RadarEngine, TargetNode
 from .storage import GodsEyeStorage
 from .server import GodsEyeServer
 
-__version__ = "2.7.0"
+__version__ = "2.8.0"
 __all__ = [
     "__version__",
     "ShodanClient",
