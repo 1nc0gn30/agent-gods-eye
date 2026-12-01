@@ -1,4 +1,4 @@
-# Agent God's Eye (`v2.6.0`)
+# Agent God's Eye (`v2.7.0`)
 
 ![Agent God's Eye](public/assets/banner.png)
 
@@ -85,7 +85,7 @@ Bound strictly to `http://127.0.0.1:8112`:
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/health`, `/api/health` | Daemon health, `version` (`2.6.0`), `port`, `has_shodan_key`, and `mode` |
+| `GET` | `/health`, `/api/health` | Daemon health, `version` (`2.7.0`), `port`, `has_shodan_key`, and `mode` |
 | `GET` | `/api/info` | Honest Shodan status (`api_configured`, `mode`, `plan`, query/scan credits) |
 | `GET` | `/api/stats` | Aggregated target counts, true `unique_countries`, severity distribution |
 | `GET`, `POST` | `/api/search` | Execute a reconnaissance query (`q`, `limit` `1..500`, `page` `1..100`) |

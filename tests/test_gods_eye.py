@@ -39,7 +39,7 @@ def _http_request(url: str, method: str = "GET", headers: dict | None = None, bo
 
 class TestShodanClientAndIPValidation(unittest.TestCase):
     def test_version_unified(self):
-        self.assertEqual(__version__, "2.6.0")
+        self.assertEqual(__version__, "2.7.0")
 
     def test_client_init_and_key_detection(self):
         client = ShodanClient(api_key="mock_shodan_key_1234567890")
@@ -191,7 +191,7 @@ class TestGodsEyeServerIntegration(unittest.TestCase):
             code, hdrs, raw = _http_request(self.base + ep)
             self.assertEqual(code, 200)
             data = json.loads(raw.decode())
-            self.assertEqual(data["version"], "2.6.0")
+            self.assertEqual(data["version"], __version__)
             self.assertEqual(data["port"], self.port)
             self.assertEqual(data["mode"], "offline_demo")
             self.assertIn("Origin", hdrs.get("Vary", ""))
@@ -322,7 +322,7 @@ class TestCLITUIAndMCP(unittest.TestCase):
             capture_output=True, text=True, env=env, check=True,
         )
         payload = json.loads(res.stdout)
-        self.assertEqual(payload["version"], "2.6.0")
+        self.assertEqual(payload["version"], __version__)
         self.assertEqual(payload["mode"], "offline_demo")
         self.assertTrue(all(t["port"] == 502 for t in payload["targets"]))
 
@@ -332,14 +332,14 @@ class TestCLITUIAndMCP(unittest.TestCase):
         )
         tui_data = json.loads(tui.stdout)
         self.assertEqual(tui_data["tool"], "agent-gods-eye")
-        self.assertEqual(tui_data["version"], "2.6.0")
+        self.assertEqual(tui_data["version"], __version__)
         self.assertNotIn("canvasui-html-effects", tui.stdout)
 
     def test_mcp_stdio_tools(self):
         with tempfile.TemporaryDirectory() as tmp:
             mcp = GodsEyeMCPServer(db_path=os.path.join(tmp, "mcp.db"), api_key="")
             init = mcp.handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
-            self.assertEqual(init["result"]["serverInfo"]["version"], "2.6.0")
+            self.assertEqual(init["result"]["serverInfo"]["version"], __version__)
 
             listed = mcp.handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
             names = [t["name"] for t in listed["result"]["tools"]]

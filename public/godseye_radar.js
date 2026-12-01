@@ -1,5 +1,5 @@
 /**
- * AGENT GOD'S EYE v2.6.0 — Dual-Theme 3D Kinetic Planetary Radar & OSINT Cockpit
+ * AGENT GOD'S EYE v2.7.0 — Dual-Theme 3D Kinetic Planetary Radar & OSINT Cockpit
  * Zero DOM XSS sinks · Live named SSE telemetry · Honest live/offline status · RFC 5737 demo fallback
  * Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
  */
@@ -764,9 +764,41 @@
   }
 
   // Safe DOM table builder — ZERO innerHTML interpolation!
+  function threatLevelFor(score) {
+    return score >= 75 ? 'CRITICAL' : score >= 50 ? 'HIGH' : score >= 30 ? 'ELEVATED' : 'LOW';
+  }
+
+  function computePosture(items) {
+    const list = Array.isArray(items) ? items : [];
+    const levels = {};
+    let sum = 0, topIp = null, topScore = -1, n = 0;
+    for (const t of list) {
+      if (!t || typeof t !== 'object') continue;
+      n++;
+      let s = Number(t.threat_score);
+      s = Number.isFinite(s) ? Math.max(0, Math.min(100, Math.round(s))) : 0;
+      sum += s;
+      const lv = String(t.threat_level || threatLevelFor(s)).toUpperCase();
+      levels[lv] = (levels[lv] || 0) + 1;
+      if (s > topScore) { topScore = s; topIp = t.ip || null; }
+    }
+    return { n, mean: n ? Math.round(sum / n * 10) / 10 : 0, levels, topIp, topScore: topIp ? topScore : 0 };
+  }
+
+  function renderPostureStrip(items) {
+    const el = document.getElementById('threatPostureStrip');
+    if (!el) return;
+    const p = computePosture(items);
+    if (!p.n) { el.textContent = ''; return; }
+    const lv = Object.entries(p.levels).sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => `${k} ${v}`).join(' · ');
+    el.textContent = `POSTURE ▸ ${p.n} targets · mean ${p.mean} · ${lv} · hottest ${p.topIp || '—'} (${p.topScore})`;
+  }
+
   function renderTargetsTable(items) {
     const tableBody = document.getElementById('targetsTableBody');
     if (!tableBody) return;
+    renderPostureStrip(items);
     tableBody.textContent = '';
 
     if (!items || items.length === 0) {
@@ -1224,7 +1256,7 @@
       }
       content = rows.join('\n');
     } else {
-      content = JSON.stringify({ version: '2.6.0', count: targets.length, targets }, null, 2);
+      content = JSON.stringify({ version: '2.7.0', count: targets.length, targets }, null, 2);
     }
 
     const blob = new Blob([content], { type: mime });

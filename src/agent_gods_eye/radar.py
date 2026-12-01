@@ -54,6 +54,40 @@ class RadarEngine:
         z = round(radius * math.cos(lat_rad) * math.cos(lon_rad), 4)
         return (x, y, z)
 
+    @staticmethod
+    def threat_posture(targets: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """Aggregate target dicts into a posture summary.
+
+        Reads ``threat_score`` / ``threat_level`` / ``ip`` per target;
+        missing or malformed entries degrade to neutral defaults.
+        """
+        levels: Dict[str, int] = {}
+        scores: List[int] = []
+        top_ip, top_score = None, -1
+        count = 0
+        for t in targets or []:
+            if not isinstance(t, dict):
+                continue
+            count += 1
+            try:
+                score = int(t.get("threat_score") or 0)
+            except (TypeError, ValueError):
+                score = 0
+            score = max(0, min(100, score))
+            scores.append(score)
+            level = str(t.get("threat_level") or ("CRITICAL" if score >= 75 else "HIGH" if score >= 50 else "ELEVATED" if score >= 30 else "LOW")).upper()
+            levels[level] = levels.get(level, 0) + 1
+            if score > top_score:
+                top_score, top_ip = score, t.get("ip")
+        mean = round(sum(scores) / len(scores), 1) if scores else 0.0
+        return {
+            "target_count": count,
+            "mean_score": mean,
+            "by_level": dict(sorted(levels.items(), key=lambda kv: (-kv[1], kv[0]))),
+            "top_ip": top_ip,
+            "top_score": top_score if top_ip is not None else 0,
+        }
+
     @classmethod
     def evaluate_threat(cls, port: int, product: str, banner: str, vulns: List[str]) -> Tuple[str, str, int]:
         """Calculate threat score (0-100), level, and target category."""

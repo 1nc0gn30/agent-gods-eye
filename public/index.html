@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agent God's Eye v2.6.0 — Autonomous Shodan OSINT Tactical Radar &amp; Threat Surface Recon</title>
+  <title>Agent God's Eye v2.7.0 — Autonomous Shodan OSINT Tactical Radar &amp; Threat Surface Recon</title>
   <meta name="description" content="Autonomous zero-dependency Shodan OSINT tactical radar. Interactive dual-theme 3D planetary globe, SCADA/camera/VNC attack surface reconnaissance, threat scoring (0-100), and live SSE telemetry.">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon.png">
   <link rel="apple-touch-icon" href="/assets/icon.png">
 
   <!-- OpenGraph Meta Tags -->
-  <meta property="og:title" content="Agent God's Eye v2.6.0 — Autonomous Shodan OSINT Tactical Radar">
+  <meta property="og:title" content="Agent God's Eye v2.7.0 — Autonomous Shodan OSINT Tactical Radar">
   <meta property="og:description" content="Zero-dependency Shodan OSINT tactical radar, dual-theme 3D planetary globe, threat scoring, JSON/CSV export, live TUI, and stdio MCP server.">
   <meta property="og:url" content="https://agent-gods-eye.nullai.tech/">
   <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="Agent God's Eye v2.6.0 — Autonomous Shodan OSINT Tactical Radar">
+  <meta name="twitter:title" content="Agent God's Eye v2.7.0 — Autonomous Shodan OSINT Tactical Radar">
   <meta name="twitter:description" content="Global geospatial threat vector radar &amp; autonomous attack surface reconnaissance. 100% Python standard library.">
   <meta name="twitter:image" content="https://agent-gods-eye.nullai.tech/assets/banner.png">
 
@@ -32,7 +32,7 @@
       {
         "@type": ["WebApplication", "SoftwareApplication"],
         "name": "Agent God's Eye",
-        "softwareVersion": "2.6.0",
+        "softwareVersion": "2.7.0",
         "url": "https://agent-gods-eye.nullai.tech/",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Linux, macOS, Windows",
@@ -114,7 +114,7 @@
         <img src="/assets/icon.png" alt="Agent God's Eye Planetary Reticle Logo" class="brand-icon" width="40" height="40">
         <h1 class="brand-title">
           AGENT GOD'S EYE
-          <span class="brand-version">v2.6.0</span>
+          <span class="brand-version">v2.7.0</span>
         </h1>
       </div>
       <div class="header-actions">
@@ -130,7 +130,7 @@
 
     <!-- EMBED COMPACT STATUS STRIP (visible only when ?embed=1) -->
     <div class="embed-strip" aria-label="Embedded Radar Status">
-      <span class="brand-version">v2.6.0</span>
+      <span class="brand-version">v2.7.0</span>
       <span id="embedModeText" class="embed-mode-label">CONNECTING...</span>
     </div>
 
@@ -275,6 +275,7 @@
             </div>
           </div>
 
+          <div id="threatPostureStrip" role="status" aria-live="polite" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;font-family:var(--font-mono,ui-monospace,monospace);font-size:12px;color:var(--text-dim,#B9AE94);"></div>
           <div class="table-responsive">
             <table class="data-table">
               <thead>
@@ -356,7 +357,7 @@
         <a href="https://github.com/1nc0gn30/agent-gods-eye" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
         <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a>
         <button type="button" id="btnCopySolanaFooter" class="footer-copy-btn" data-solana="GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK">◎ Solana Tip (GG2e...dXoK)</button>
-        <span class="footer-port-tag">Loopback 127.0.0.1:8112 · v2.6.0</span>
+        <span class="footer-port-tag">Loopback 127.0.0.1:8112 · v2.7.0</span>
       </div>
     </footer>
 
@@ -369,7 +370,7 @@
       if (window.createSovereignTutorial) {
         window.createSovereignTutorial({
           toolId: "agent-gods-eye",
-          toolName: "Agent God's Eye v2.6.0",
+          toolName: "Agent God's Eye v2.7.0",
           tagline: "Autonomous Shodan OSINT Tactical Radar & 3D Planetary Surface Reconnaissance",
           accentColor: "#D4AF37",
           steps: [

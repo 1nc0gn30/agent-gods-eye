@@ -18,7 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 logger = logging.getLogger("agent_gods_eye.shodan")
 
-VERSION = "2.6.0"
+VERSION = "2.7.0"
 USER_AGENT = f"AgentGodsEye/{VERSION} (Neal Frazier Tech @1nc0gn30; NullAI Platform)"
 
 # RFC 5737 documentation / demonstration test IPv4 blocks (never routed publicly)
